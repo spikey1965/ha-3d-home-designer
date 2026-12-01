@@ -1,0 +1,85 @@
+# 3D Home Designer
+
+Draw your own 3D floor plan right on your Home Assistant dashboard: rooms, doors, windows, furniture, gardens and a roof. Then link things to Home Assistant, and the lamps glow, the TVs show what's playing and the doors open when they open. No code and no YAML: you draw it on the card itself.
+
+📖 [Step-by-step guide and live demo](https://mymediabuild.uk/home-assistant-3d-floor-plan/) · ☕ [Buy me a coffee](https://buymeacoffee.com/bobgreggr)
+
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=spikey1965&repository=ha-3d-home-designer&category=plugin)
+
+![A two-floor house drawn with the 3D Home Designer: tiled roof, front lawn with a picket fence, a block-paved drive, a car and a garage](images/house-outside.webp)
+
+## What it does
+
+- **Draw it on the dashboard.** Rooms (including L-shaped rooms), floors, doors and windows on a plan grid. Drag to move, pull a corner to resize, undo anything. Start from a ready-made house or flat, or from blank.
+- **About 60 fittings.** Sofas, beds, kitchens, a washer with a spinning drum, TVs, lamps, plants, stairs, plus trees, a shed, a garage and a car for outside.
+- **Live lights.** Lamps and ceiling lights glow in their real colour and brightness. Tap one to switch it.
+- **TVs with a remote.** The screen shows the cover art of what's playing and glows behind. Tap it for power, play/pause, volume and source.
+- **Doors, blinds and locks.** Doors open with their sensors, blinds and curtains follow their covers, the garage door rolls up, and locks show Locked or Unlocked (and ask before they unlock).
+- **Plugs, sensors and alarms.** Smart plugs show their power use, any sensor can be a live badge, motion lights up its room, and smoke or leak alarms flash their room red with an alert bar. Camera pop-ups too.
+- **Areas.** Link a room to a Home Assistant area and it lists every device in it, ready to place with one tap.
+- **Gardens and a roof.** Lawns, patios, drives and fences, and a pitched, hipped or flat roof in the House view.
+- **The real sun.** Shadows follow `sun.sun` through the day.
+- **Made for wall tablets.** It only redraws when something changes, joins fixed parts together so tablets have less to draw, and has full screen, low walls and a turn/tilt pad.
+- **One file.** three.js is built in, so it works without the internet.
+
+| | |
+|---|---|
+| ![The designer: rooms, gardens and fittings on a plan, with the panel for a floor lamp](images/designer.webp) | ![The ground floor at night with the lamps glowing](images/evening-lights.webp) |
+| ![A TV showing what's playing, with the remote open](images/tv-remote.webp) | ![The kitchen smoke alarm flashing the kitchen red](images/smoke-alarm.webp) |
+| ![The back garden with a patio, parasol, BBQ, tree, shed and fence](images/back-garden.webp) | ![The garage door rolled up, with the car on the drive](images/garage-open.webp) |
+
+## Install
+
+### HACS (recommended)
+
+1. Press the **Open in HACS** button above, or in HACS open the ⋮ menu → **Custom repositories**, add `https://github.com/spikey1965/ha-3d-home-designer` with the type **Dashboard**.
+2. Download **3D Home Designer**, then refresh your browser.
+
+### Manual
+
+1. Download `home3d-builder-card.js` from the [latest release](https://github.com/spikey1965/ha-3d-home-designer/releases/latest) and copy it to your `config/www/` folder.
+2. Go to **Settings → Dashboards → ⋮ → Resources → Add resource**, enter `/local/home3d-builder-card.js?v=1.0.1` and choose **JavaScript module**. (No Resources? Turn on Advanced mode in your user profile.)
+3. Refresh your browser.
+
+## Add the card
+
+Edit your dashboard, press **Add card** and search for **3D Home Designer**, or use a Manual card:
+
+```yaml
+type: custom:home3d-builder-card
+title: My home
+```
+
+It looks best with lots of room: a **Panel** view, or the full width of a Sections view.
+
+Then press **✏️ Design** on the card, start from a layout or from blank, draw your home, link things to Home Assistant and press **✓ Done**. The design is saved into your dashboard, so every tablet and phone sees the same house.
+
+### Options
+
+| Option | Default | What it does |
+|---|---|---|
+| `title` | none | The card's title. |
+| `height` | `560` | Height of the 3D view in pixels. |
+| `north` | `0` | How far the plan's top edge is turned from north, in degrees, so the sun's shadows fall the right way. |
+| `id` | none | Only needed with two of these cards on one dashboard, so each saves its own house. |
+| `design` | | Written by the card when you press Done. You don't need to edit it. |
+
+### Saving
+
+The card saves the design into your dashboard when you press Done (and a few seconds after each change). That needs an **admin** user and a dashboard **edited in the UI**. On a YAML dashboard, open **Copy or load a design** in the designer's floor panel, press **Copy**, and paste the text under `design:` in the card's YAML. The same text is a handy backup.
+
+## Help
+
+- **"Custom element doesn't exist"**: the resource isn't added, or the browser has the old list. Check the install steps and refresh. In the phone app: Settings → Companion app → Debugging → Reset frontend cache.
+- **"3D isn't available in this browser"**: WebGL is off. Turn on hardware acceleration in the browser, or try another browser.
+- **Slow on an older tablet**: use fewer lamps and small decorations, and Low walls or a single floor rather than All floors.
+
+More help, how-tos and an FAQ are in the [guide](https://mymediabuild.uk/home-assistant-3d-floor-plan/). Found a bug or have an idea? [Open an issue](https://github.com/spikey1965/ha-3d-home-designer/issues).
+
+## Support
+
+The card is free. If it's useful to you, you can ☕ [buy me a coffee](https://buymeacoffee.com/bobgreggr), which helps keep the guides and cards coming.
+
+## Licence
+
+MIT. three.js is included under its own MIT licence (see [LICENSE](LICENSE)).
