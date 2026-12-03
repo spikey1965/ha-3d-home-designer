@@ -1,5 +1,7 @@
 # 3D Home Designer
 
+[![Release](https://img.shields.io/github/v/release/spikey1965/ha-3d-home-designer)](https://github.com/spikey1965/ha-3d-home-designer/releases/latest) [![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/bobgreggr)
+
 Draw your own 3D floor plan right on your Home Assistant dashboard: rooms, doors, windows, furniture, gardens and a roof. Then link things to Home Assistant, and the lamps glow, the TVs show what's playing and the doors open when they open. No code and no YAML: you draw it on the card itself.
 
 📖 [Step-by-step guide and live demo](https://mymediabuild.uk/home-assistant-3d-floor-plan/) · ☕ [Buy me a coffee](https://buymeacoffee.com/bobgreggr)
