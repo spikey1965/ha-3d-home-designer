@@ -2,7 +2,7 @@
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5?logo=homeassistantcommunitystore&logoColor=white)](https://hacs.xyz/docs/faq/custom_repositories/) [![Release](https://img.shields.io/github/v/release/spikey1965/ha-3d-home-designer)](https://github.com/spikey1965/ha-3d-home-designer/releases/latest) [![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/bobgreggr)
 
-Draw your own 3D floor plan right on your Home Assistant dashboard: rooms, doors, windows, furniture, gardens and a roof. Then link things to Home Assistant, and the lamps glow, the TVs show what's playing and the doors open when they open. No code and no YAML: you draw it on the card itself.
+Draw your own 3D floor plan right on your Home Assistant dashboard: rooms, doors, windows, furniture, gardens and a roof. Then link things to Home Assistant, and the lamps glow, the TVs show what's playing and the doors open when they open. You draw it all on the card itself, with no code or YAML.
 
 📖 [Step-by-step guide and live demo](https://mymediabuild.uk/home-assistant-3d-floor-plan/) · ☕ [Buy me a coffee](https://buymeacoffee.com/bobgreggr)
 
@@ -17,7 +17,7 @@ Draw your own 3D floor plan right on your Home Assistant dashboard: rooms, doors
 - **Live lights.** Lamps and ceiling lights glow in their real colour and brightness. Tap one to switch it.
 - **TVs with a remote.** The screen shows the cover art of what's playing and glows behind. Tap it for power, play/pause, volume and source.
 - **Doors, blinds and locks.** Doors open with their sensors, blinds and curtains follow their covers, the garage door rolls up, and locks show Locked or Unlocked (and ask before they unlock).
-- **Plugs, sensors and alarms.** Smart plugs show their power use, any sensor can be a live badge, motion lights up its room, and smoke or leak alarms flash their room red with an alert bar. Camera pop-ups too.
+- **Plugs, sensors and alarms.** Smart plugs show their power use, any sensor can be a live badge, motion lights up its room, and smoke or leak alarms flash their room red with an alert bar. Cameras can open in a pop-up too.
 - **Areas.** Link a room to a Home Assistant area and it lists every device in it, ready to place with one tap.
 - **Gardens and a roof.** Lawns, patios, drives and fences, and a pitched, hipped or flat roof in the House view.
 - **The real sun.** Shadows follow `sun.sun` through the day.
@@ -68,7 +68,7 @@ Then press **✏️ Design** on the card, start from a layout or from blank, dra
 
 ### Saving
 
-The card saves the design into your dashboard when you press Done (and a few seconds after each change). That needs an **admin** user and a dashboard **edited in the UI**. On a YAML dashboard, open **Copy or load a design** in the designer's floor panel, press **Copy**, and paste the text under `design:` in the card's YAML. The same text is a handy backup.
+The card saves the design into your dashboard when you press Done (and a few seconds after each change). That needs an **admin** user and a dashboard **edited in the UI**. On a YAML dashboard, open **Copy or load a design** in the designer's floor panel, press **Copy**, and paste the text under `design:` in the card's YAML. That text also works as a backup.
 
 ## Help
 
@@ -80,7 +80,7 @@ More help, how-tos and an FAQ are in the [guide](https://mymediabuild.uk/home-as
 
 ## Support
 
-The card is free. If it's useful to you, you can ☕ [buy me a coffee](https://buymeacoffee.com/bobgreggr), which helps keep the guides and cards coming.
+The card is free. If it's useful to you, you can ☕ [buy me a coffee](https://buymeacoffee.com/bobgreggr). It helps me keep making the guides and cards.
 
 ## Licence
 
