@@ -84,4 +84,4 @@ The card is free. If it's useful to you, you can ☕ [buy me a coffee](https://b
 
 ## Licence
 
-MIT. three.js is included under its own MIT licence (see [LICENSE](LICENSE)).
+GPL-3.0-or-later, see [LICENSE](LICENSE). Copyright (C) 2026 My Media Build. Up to and including v1.0.2 it was released under the MIT licence. three.js is included under its own MIT licence (see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
