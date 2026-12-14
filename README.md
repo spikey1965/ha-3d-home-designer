@@ -54,7 +54,7 @@ title: My home
 
 It looks best with lots of room: a **Panel** view, or the full width of a Sections view.
 
-Then press **✏️ Design** on the card, start from a layout or from blank, draw your home, link things to Home Assistant and press **✓ Done**. The design is saved into your dashboard, so every tablet and phone sees the same house.
+Then open the card's settings (edit the dashboard, press **Edit** on the card). The designer is there: start from a layout or from blank, draw your home and link things to Home Assistant. The preview shows it in 3D. Press **Save** and Home Assistant keeps the design with the card, like any other setting, so every tablet and phone sees the same house.
 
 ### Options
 
@@ -63,12 +63,11 @@ Then press **✏️ Design** on the card, start from a layout or from blank, dra
 | `title` | none | The card's title. |
 | `height` | `560` | Height of the 3D view in pixels. |
 | `north` | `0` | How far the plan's top edge is turned from north, in degrees, so the sun's shadows fall the right way. |
-| `id` | none | Only needed with two of these cards on one dashboard, so each saves its own house. |
-| `design` | | Written by the card when you press Done. You don't need to edit it. |
+| `design` | | Your house, written by the designer in the card's settings. You don't need to edit it. |
 
 ### Saving
 
-The card saves the design into your dashboard when you press Done (and a few seconds after each change). That needs an **admin** user and a dashboard **edited in the UI**. On a YAML dashboard, open **Copy or load a design** in the designer's floor panel, press **Copy**, and paste the text under `design:` in the card's YAML. That text also works as a backup.
+Home Assistant saves the design with the card when you press **Save** in the card's settings; the card itself never writes your dashboard. (Before 1.1.0 it did, and could undo a change made to the same dashboard from another tab at the same time.) On a YAML dashboard, open **Copy or load a design** in the designer's floor panel, press **Copy**, and paste the text under `design:` in the card's YAML. That text also works as a backup.
 
 ## Help
 
