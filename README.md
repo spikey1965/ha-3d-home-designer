@@ -1,6 +1,6 @@
 # 3D Home Designer
 
-[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5?logo=homeassistantcommunitystore&logoColor=white)](https://hacs.xyz/docs/faq/custom_repositories/) [![Release](https://img.shields.io/github/v/release/spikey1965/ha-3d-home-designer)](https://github.com/spikey1965/ha-3d-home-designer/releases/latest) [![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/bobgreggr)
+[![HACS Default](https://img.shields.io/badge/HACS-Default-41BDF5?logo=homeassistantcommunitystore&logoColor=white)](https://hacs.xyz/) [![Release](https://img.shields.io/github/v/release/spikey1965/ha-3d-home-designer)](https://github.com/spikey1965/ha-3d-home-designer/releases/latest) [![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/bobgreggr)
 
 Draw your own 3D floor plan right on your Home Assistant dashboard: rooms, doors, windows, furniture, gardens and a roof. Then link things to Home Assistant, and the lamps glow, the TVs show what's playing and the doors open when they open. You draw it all on the card itself, with no code or YAML.
 
@@ -34,13 +34,17 @@ Draw your own 3D floor plan right on your Home Assistant dashboard: rooms, doors
 
 ### HACS (recommended)
 
-1. Press the **Open in HACS** button above, or in HACS open the ⋮ menu → **Custom repositories**, add `https://github.com/spikey1965/ha-3d-home-designer` with the type **Dashboard**.
-2. Download **3D Home Designer**, then refresh your browser.
+3D Home Designer is in the default HACS list (Marketplace from Home Assistant 2026.11):
+
+1. Open HACS and search for **3D Home Designer**, or press the **Open in HACS** button above.
+2. Download (Install) it, then refresh your browser.
+
+If your HACS doesn't find it yet, add it by link: ⋮ menu → **Custom repositories** (Marketplace: **Add from link**), `https://github.com/spikey1965/ha-3d-home-designer`, type **Dashboard**.
 
 ### Manual
 
 1. Download `home3d-builder-card.js` from the [latest release](https://github.com/spikey1965/ha-3d-home-designer/releases/latest) and copy it to your `config/www/` folder.
-2. Go to **Settings → Dashboards → ⋮ → Resources → Add resource**, enter `/local/home3d-builder-card.js?v=1.1.0` and choose **JavaScript module**. (No Resources? Turn on Advanced mode in your user profile.)
+2. Go to **Settings → Dashboards → ⋮ → Resources → Add resource**, enter `/local/home3d-builder-card.js?v=1.1.1` and choose **JavaScript module**. (No Resources? Turn on Advanced mode in your user profile.)
 3. Refresh your browser.
 
 ## Add the card
