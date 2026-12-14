@@ -40,7 +40,7 @@ Draw your own 3D floor plan right on your Home Assistant dashboard: rooms, doors
 ### Manual
 
 1. Download `home3d-builder-card.js` from the [latest release](https://github.com/spikey1965/ha-3d-home-designer/releases/latest) and copy it to your `config/www/` folder.
-2. Go to **Settings → Dashboards → ⋮ → Resources → Add resource**, enter `/local/home3d-builder-card.js?v=1.0.1` and choose **JavaScript module**. (No Resources? Turn on Advanced mode in your user profile.)
+2. Go to **Settings → Dashboards → ⋮ → Resources → Add resource**, enter `/local/home3d-builder-card.js?v=1.1.0` and choose **JavaScript module**. (No Resources? Turn on Advanced mode in your user profile.)
 3. Refresh your browser.
 
 ## Add the card
@@ -67,7 +67,7 @@ Then open the card's settings (edit the dashboard, press **Edit** on the card). 
 
 ### Saving
 
-Home Assistant saves the design with the card when you press **Save** in the card's settings; the card itself never writes your dashboard. (Before 1.1.0 it did, and could undo a change made to the same dashboard from another tab at the same time.) On a YAML dashboard, open **Copy or load a design** in the designer's floor panel, press **Copy**, and paste the text under `design:` in the card's YAML. That text also works as a backup.
+Home Assistant saves the design with the card when you press **Save** in the card's settings; the card itself never writes your dashboard. (Before 1.1.0 it did, and could undo a change made to the same dashboard from another tab at the same time.) A YAML dashboard has no card settings: press **✏️ Design** on the card and choose **Draw here, copy it out**. That designer saves nothing; when you're done, open **Copy or load a design** in the floor panel, press **Copy**, and paste the text under `design:` in the card's YAML. That text also works as a backup.
 
 ## Help
 

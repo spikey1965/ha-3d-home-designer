@@ -875,7 +875,7 @@ class Home3DBuilderCard extends HTMLElement {
     if (old !== h?.states?.["sun.sun"]) this._light();
     this._applyLive(); this._req(); if (this._rem) this._drawRemote();
   }
-  connectedCallback() { if (this._cfg && !this.shadowRoot) this._draw(); }
+  connectedCallback() { if (this._cfg && !this.shadowRoot) this._draw(); else if (this._mode === "edit" && this._keys) { window.removeEventListener("keydown", this._keys); window.addEventListener("keydown", this._keys); } }
   disconnectedCallback() { this._ro?.disconnect(); this._roP?.disconnect(); if (this._keys) window.removeEventListener("keydown", this._keys); }
 
   // ---------- frame ----------
@@ -903,16 +903,18 @@ class Home3DBuilderCard extends HTMLElement {
       <div class="pad"><button id="zin" data-n="in" title="Zoom in" aria-label="Zoom in">${I("plus")}</button><button data-n="up" title="Tilt up" aria-label="Tilt up">${I("up")}</button><button id="zout" data-n="out" title="Zoom out" aria-label="Zoom out">${I("minus")}</button>
         <button data-n="left" title="Turn left" aria-label="Turn left">${I("left")}</button><button id="reset" data-n="home" title="Front view" aria-label="Front view">${I("home")}</button><button data-n="right" title="Turn right" aria-label="Turn right">${I("right")}</button>
         <span></span><button data-n="down" title="Tilt down" aria-label="Tilt down">${I("down")}</button><span></span></div></div>`;
-    this._card.querySelector("#design").onclick = () => { if (this._canSave()) { this._mode = "edit"; this._draw(); } else this._toast(EDIT_HOW, 6000); };
+    this._card.querySelector("#design").onclick = () => { if (this._canSave() || this._noSave) { this._mode = "edit"; this._draw(); } else this._howTo(); };
     const hb = this._card.querySelector("#heat"); if (hb) hb.onclick = () => { this._heat = !this._heat; hb.classList.toggle("on", this._heat); this._applyLive(); this._req(); };
     this._card.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { this._show = b.dataset.s === "all" || b.dataset.s === "house" ? b.dataset.s : +b.dataset.s; this._draw(); });
     const view = this._card.querySelector("#view");
     if (!floors.some(f => f.rooms.length)) {
       view.insertAdjacentHTML("beforeend", this._canSave() ? `<div class="empty"><div><b>No rooms yet.</b> Start from a layout, or press ✏️ Design and draw your own.<div class="tpl">${TEMPLATES.filter(t => t[0] !== "blank").map(([k, n, sub]) =>
         `<button data-tpl="${k}"><b>${n}</b><span>${sub}</span></button>`).join("")}</div></div></div>`
-        : `<div class="empty"><div><b>No rooms yet.</b> Draw your home in this card's settings: edit the dashboard, press Edit on this card, start from a layout or draw your own, then Save.</div></div>`);
+        : `<div class="empty"><div><b>No rooms yet.</b> Draw your home in this card's settings: edit the dashboard, press Edit on this card, start from a layout or draw your own, then Save.
+          <p style="margin:10px 0 0;font-size:13px;opacity:.85">A YAML dashboard has no card settings: <button id="drawcopy" style="font:inherit;text-decoration:underline;background:none;border:0;padding:0;color:inherit;cursor:pointer">draw here and copy it out</button>, then paste it under <code>design:</code>.</p></div></div>`);
+      view.querySelector("#drawcopy").onclick = () => this._drawCopy();
       view.querySelectorAll(".pad,.views,.lift").forEach(e => e.hidden = true);
-      view.querySelectorAll("[data-tpl]").forEach(b => b.onclick = () => { if (!this._canSave()) return this._toast(EDIT_HOW, 6000); this._undo = this._undo || []; this._design = norm(TEMPLATES.find(t => t[0] === b.dataset.tpl)[3]()); this._prune(); this._mode = "edit"; this._fi = 0; this._saveNow(); this._draw(); });
+      view.querySelectorAll("[data-tpl]").forEach(b => b.onclick = () => { if (!this._canSave()) return this._howTo(); this._undo = this._undo || []; this._design = norm(TEMPLATES.find(t => t[0] === b.dataset.tpl)[3]()); this._prune(); this._mode = "edit"; this._fi = 0; this._saveNow(); this._draw(); });
       return;
     }
     if (!(window.__H3DB_THREE || window.THREE)) { view.insertAdjacentHTML("beforeend", `<div class="empty">three.js didn't load.</div>`); return; }
@@ -1399,7 +1401,8 @@ class Home3DBuilderCard extends HTMLElement {
     this._roP = new ResizeObserver(() => this._renderPlan()); this._roP.observe(this._card.querySelector("#plan"));
     this._tools(); this._side(); this._renderPlan();
     this._keys = this._keys || (e => {
-      if (this._mode !== "edit" || /INPUT|TEXTAREA/.test((e.composedPath()[0] || {}).tagName)) return;
+      const tg = e.composedPath()[0] || {};
+      if (this._mode !== "edit" || !this.isConnected || /INPUT|TEXTAREA|SELECT/.test(tg.tagName) || tg.isContentEditable) return;   // not while typing (HA's YAML editor is contenteditable)
       if ((e.key === "Delete" || e.key === "Backspace") && this._sel) { e.preventDefault(); this._delete(); }
       else if (e.key === "z" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); this._doUndo(); }
       else if (e.key === "d" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); this._dupe(this._members()); }
@@ -1450,7 +1453,7 @@ class Home3DBuilderCard extends HTMLElement {
       `<span class="sep"></span><button id="undo" title="Undo" aria-label="Undo" ${this._undo.length ? "" : "disabled"}>↶<span class="lb"> Undo</span></button>` +
       `<span class="sep"></span>${f.map((x, i) => `<button class="fbtn ${i === this._fi ? "on" : ""}" data-f="${i}">${esc(x.name)}</button>`).join("")}<button class="fbtn" id="addf">+ Floor</button>` +
       `<select class="fsel" id="fsel" aria-label="Floor">${f.map((x, i) => `<option value="${i}" ${i === this._fi ? "selected" : ""}>${esc(x.name)}</option>`).join("")}<option value="add">+ Add a floor</option></select>` +
-      `<span style="margin-left:auto"></span><span class="saved" id="saved">${this._inEditor && this._changed ? "Press Save to keep it" : ""}</span>${this._inEditor ? "" : `<button class="go" id="done">✓ Done</button>`}`;
+      `<span style="margin-left:auto"></span><span class="saved" id="saved">${this._inEditor && this._changed ? "Press Save to keep it" : this._noSave && !this._canSave() ? "Not saved: Copy design (floor panel) keeps it" : ""}</span>${this._inEditor ? "" : `<button class="go" id="done">✓ Done</button>`}`;
     const q = s => this._card.querySelector(s);
     this._card.querySelectorAll("[data-tool]").forEach(b => b.onclick = () => this._setTool(b.dataset.tool));
     this._card.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { this._fi = +b.dataset.f; this._sel = null; this._tools(); this._side(); this._renderPlan(); });
@@ -1548,9 +1551,20 @@ class Home3DBuilderCard extends HTMLElement {
     if (typeof this.onSave === "function") this.onSave(d);   // the card settings (or the demo page) keep it; Home Assistant saves it with the card
     this.dispatchEvent(new CustomEvent("h3db-design-changed", { detail: { design: d }, bubbles: true, composed: true }));
     if (this._inEditor) this._changed = true;
-    const s = this._card?.querySelector("#saved"); if (s) { s.textContent = this._inEditor ? "Press Save to keep it" : "Saved"; clearTimeout(this._st); if (!this._inEditor) this._st = setTimeout(() => s.textContent = "", 1500); }
+    const s = this._card?.querySelector("#saved"); if (s) { s.textContent = this._inEditor ? "Press Save to keep it" : this._canSave() ? "Saved" : "Not saved: Copy design (floor panel) keeps it"; clearTimeout(this._st); if (!this._inEditor && this._canSave()) this._st = setTimeout(() => s.textContent = "", 1500); }
   }
   _canSave() { return typeof this.onSave === "function"; }
+  // On the dashboard the card can't save (Home Assistant does that from the card's settings). It says where to go, and for YAML
+  // dashboards (no card settings) offers the designer without saving: Copy design takes the result to paste into the YAML.
+  _howTo() {
+    const v = this._card?.querySelector("#view"); if (!v) return; v.querySelector("#howto")?.remove();
+    v.insertAdjacentHTML("beforeend", `<div class="empty" id="howto" style="background:color-mix(in srgb,var(--card-background-color,#fff) 92%,transparent);z-index:5"><div>${esc(EDIT_HOW)}
+      <p style="margin:10px 0 0;font-size:13px;opacity:.85">A YAML dashboard has no card settings: draw here and copy it out, then paste it under <code>design:</code>.</p>
+      <div class="tpl" style="margin-top:12px"><button id="drawcopy"><b>Draw here, copy it out</b><span>not saved by the card</span></button><button id="howx"><b>Close</b><span>back to 3D</span></button></div></div></div>`);
+    v.querySelector("#drawcopy").onclick = () => this._drawCopy();
+    v.querySelector("#howx").onclick = () => v.querySelector("#howto")?.remove();
+  }
+  _drawCopy() { this._noSave = true; this._mode = "edit"; this._draw(); }
   _prune() {   // a door or window left off any wall (its room moved or went) is removed
     for (const f of this._design.floors) { const segs = segments(f); f.openings = f.openings.filter(op => segs.some(s => onSeg(s, op))); }
   }
